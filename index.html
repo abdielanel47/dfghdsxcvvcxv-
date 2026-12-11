@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Cuidarnos es vivir: un espacio educativo sobre salud pública, bienestar juvenil y prevención." />
+  <title>Vivir mejor empieza contigo | Salud y bienestar juvenil</title>
+  <style>
+    :root{--navy:#17324d;--navy2:#244963;--cream:#fbf8f0;--paper:#fffdf8;--gold:#e8bd62;--sage:#9eb8a4;--teal:#5c8b88;--ink:#263746;--muted:#647481;--line:#e8e4da;--shadow:0 18px 45px rgba(23,50,77,.09)}
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+    a{color:inherit} .wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    header{position:sticky;top:0;z-index:10;background:rgba(251,248,240,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(232,228,218,.85)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:800;color:var(--navy);letter-spacing:-.4px}.brand-mark{width:38px;height:38px;border-radius:13px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:19px}.navlinks{display:flex;gap:26px;align-items:center}.navlinks a{text-decoration:none;color:#526371;font-size:14px;font-weight:650}.navlinks a:hover{color:var(--teal)}
+    .hero{padding:76px 0 68px;position:relative;overflow:hidden;background:radial-gradient(circle at 85% 18%,rgba(232,189,98,.22),transparent 24%),radial-gradient(circle at 5% 85%,rgba(158,184,164,.22),transparent 25%)}
+    .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:52px}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--teal);font-size:12px;font-weight:800;letter-spacing:1.7px;text-transform:uppercase}.eyebrow:before{content:"";width:24px;height:2px;background:var(--gold)}
+    h1{font-family:Georgia,serif;color:var(--navy);font-size:clamp(46px,6.3vw,76px);line-height:.99;letter-spacing:-2.7px;margin:19px 0 22px;font-weight:700}.hero p{max-width:610px;font-size:18px;color:#536574;margin:0 0 30px}.actions{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border-radius:999px;text-decoration:none;font-weight:750;font-size:14px;transition:.2s;border:1px solid transparent}.btn-primary{background:var(--navy);color:#fff;box-shadow:0 9px 20px rgba(23,50,77,.16)}.btn-primary:hover{background:var(--navy2);transform:translateY(-2px)}.btn-light{border-color:#d8d8ce;color:var(--navy);background:rgba(255,255,255,.55)}.btn-light:hover{background:#fff}
+    .hero-art{min-height:330px;position:relative;display:grid;place-items:center}.sun{width:265px;height:265px;border-radius:50%;background:#f2d98e;position:absolute;right:40px;top:20px;opacity:.8}.hero-card{position:relative;background:var(--paper);border:1px solid rgba(255,255,255,.9);border-radius:28px;padding:30px;width:min(340px,100%);box-shadow:var(--shadow);transform:rotate(3deg)}.hero-card .big{font-size:54px}.hero-card h3{font-family:Georgia,serif;color:var(--navy);font-size:28px;line-height:1.1;margin:12px 0}.hero-card p{font-size:14px;margin:0;color:var(--muted)}.floating{position:absolute;background:#fff;border-radius:18px;padding:13px 16px;box-shadow:var(--shadow);font-size:13px;font-weight:750;color:var(--navy)}.float-one{left:0;top:58px}.float-two{right:0;bottom:22px}
+    .section{padding:74px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:28px}.section-kicker{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:var(--teal);font-weight:800}.section h2{font-family:Georgia,serif;color:var(--navy);font-size:clamp(32px,4vw,46px);letter-spacing:-1.2px;line-height:1.1;margin:9px 0 0}.section-head p{max-width:430px;margin:0;color:var(--muted);font-size:14px}
+    .toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 24px}.search{flex:1;min-width:230px;position:relative}.search input{width:100%;border:1px solid var(--line);background:#fffdf9;padding:14px 16px 14px 44px;border-radius:14px;font:inherit;outline:none;color:var(--ink)}.search input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(92,139,136,.12)}.search span{position:absolute;left:16px;top:11px;color:#819097;font-size:18px}.filter{border:1px solid var(--line);background:#fffdf9;border-radius:999px;padding:11px 15px;font:inherit;font-size:13px;color:#536574;cursor:pointer}.filter.active,.filter:hover{background:var(--navy);border-color:var(--navy);color:#fff}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.article{background:var(--paper);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 7px 20px rgba(23,50,77,.035);transition:transform .22s,box-shadow .22s}.article:hover{transform:translateY(-5px);box-shadow:var(--shadow)}.article-top{min-height:142px;padding:24px;display:flex;justify-content:space-between;align-items:flex-start;position:relative;overflow:hidden}.article-top:after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;right:-32px;bottom:-85px;background:rgba(255,255,255,.23)}.article-icon{font-size:42px;position:relative;z-index:1}.tag{position:relative;z-index:1;background:rgba(255,255,255,.72);color:var(--navy);padding:6px 10px;border-radius:999px;font-size:10px;font-weight:850;letter-spacing:.7px;text-transform:uppercase}.tone-blue{background:#dce6ef}.tone-green{background:#dce9d7}.tone-peach{background:#f2dfd1}.tone-lilac{background:#e8e0f0}.tone-yellow{background:#f4e8bd}.tone-rose{background:#f0dce0}
+    .article-body{padding:22px 23px 23px;display:flex;flex-direction:column;flex:1}.article h3{font-family:Georgia,serif;color:var(--navy);font-size:23px;line-height:1.15;margin:0 0 9px}.subtitle{font-size:13px;color:var(--teal);font-weight:750;margin-bottom:12px}.article p{font-size:14px;color:#61717c;margin:0 0 18px}.author{font-size:12px;color:#849098;margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}.card-actions{display:flex;gap:10px;margin-top:16px}.card-actions a{font-size:13px;text-decoration:none;font-weight:800;border-radius:999px;padding:10px 14px}.read{background:var(--navy);color:white}.download{border:1px solid var(--line);color:var(--navy)}.empty{display:none;padding:30px;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:18px}
+    .prevention{background:var(--navy);color:#fff;padding:66px 0}.prevention .section-kicker{color:#e9c873}.prevention h2{color:#fff}.prevention .section-head p{color:#c5d1d9}.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}.pillar{padding:22px;border:1px solid rgba(255,255,255,.15);border-radius:18px;background:rgba(255,255,255,.06)}.pillar span{font-size:28px}.pillar h3{font-size:16px;margin:13px 0 6px}.pillar p{font-size:13px;color:#c8d4db;margin:0}
+    .about{display:grid;grid-template-columns:.9fr 1.1fr;gap:54px;align-items:center}.quote{background:#f1e6c9;border-radius:24px;padding:34px;color:var(--navy);font-family:Georgia,serif;font-size:28px;line-height:1.25;position:relative}.quote:before{content:"“";font-size:80px;line-height:0;vertical-align:-.35em;color:#d5a94e;margin-right:6px}.about-copy p{color:var(--muted);font-size:15px}.about-copy strong{color:var(--navy)}
+    .notice{background:#fff8e8;border:1px solid #efdfb7;border-radius:18px;padding:18px 20px;margin-top:25px;color:#6b5a37;font-size:13px}.notice strong{color:#59451e}
+    footer{background:#10283e;color:#d6e0e6;padding:34px 0}.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px}.footer-brand{font-family:Georgia,serif;font-size:22px;color:#fff}.footer-small{font-size:12px;color:#aebdc7}
+    @media(max-width:850px){.hero-grid,.about{grid-template-columns:1fr}.hero-art{min-height:280px}.grid{grid-template-columns:repeat(2,1fr)}.pillars{grid-template-columns:repeat(2,1fr)}.section-head{align-items:flex-start;flex-direction:column}.hero{padding-top:55px}}
+    @media(max-width:560px){.wrap{width:min(100% - 28px,1120px)}.nav{height:66px}.navlinks{gap:12px}.navlinks a{font-size:12px}.navlinks a:nth-child(2){display:none}.brand{font-size:14px}.brand-mark{width:34px;height:34px}.hero{padding:48px 0 42px}.hero p{font-size:16px}.hero-art{min-height:245px}.sun{width:205px;height:205px;right:25px}.hero-card{width:260px;padding:23px}.hero-card h3{font-size:24px}.float-one{top:20px}.float-two{bottom:0}.section{padding:55px 0}.grid{grid-template-columns:1fr}.pillars{grid-template-columns:1fr 1fr;gap:10px}.pillar{padding:16px}.quote{font-size:24px;padding:25px}.footer-inner{align-items:flex-start;flex-direction:column}.card-actions a{padding:10px 12px}}
+
+    .hero-subtitle{font-family:Georgia,serif!important;font-size:22px!important;line-height:1.35;color:var(--navy)!important;font-weight:700;margin:0 0 12px!important}
+    .habits-section{background:#f4f1e8}
+    .habit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .habit-card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:23px;box-shadow:0 7px 20px rgba(23,50,77,.035)}
+    .habit-card>span{font-size:31px}
+    .habit-card h3{font-family:Georgia,serif;color:var(--navy);font-size:21px;line-height:1.15;margin:13px 0 9px}
+    .habit-card p{font-size:14px;color:#61717c;margin:0 0 13px}
+    .habit-card small{display:block;color:var(--teal);font-weight:800;font-size:12px}
+    .habit-note{margin-top:20px;padding:18px 21px;background:#e6eee5;border:1px solid #d4e2d4;border-radius:16px;color:#405d4a;font-size:14px}
+    .habit-note strong{color:#244b36}
+    @media(max-width:850px){.habit-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:560px){.habit-grid{grid-template-columns:1fr}.navlinks a:nth-child(3){display:none}.hero-subtitle{font-size:19px!important}}
+
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#inicio"><span class="brand-mark">♡</span><span>Cuidarnos es vivir</span></a>
+    <nav class="navlinks" aria-label="Navegación principal">
+      <a href="#inicio">Inicio</a><a href="#articulos">Artículos</a><a href="#habitos">Hábitos</a><a href="#prevencion">Prevención</a><a href="#proyecto">El proyecto</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="hero" id="inicio">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Salud pública · Juventud · Bienestar</span>
+        <h1>Vivir mejor<br>empieza contigo.</h1>
+        <p class="hero-subtitle">Tu salud merece atención, tus emociones merecen ser escuchadas y tus decisiones pueden abrirte un futuro más saludable.</p>
+        <p>Explora, aprende y descubre cómo pequeños cambios en tu alimentación, actividad física, descanso y relaciones pueden fortalecer tu bienestar cada día.</p>
+        <div class="actions"><a class="btn btn-primary" href="#articulos">Explorar artículos <span aria-hidden="true">↗</span></a><a class="btn btn-light" href="#prevencion">Conoce la prevención</a></div>
+      </div>
+      <div class="hero-art" aria-label="Ilustración conceptual sobre bienestar">
+        <div class="sun"></div>
+        <div class="floating float-one">✦ Información que acompaña</div>
+        <div class="hero-card"><div class="big">🌿</div><h3>Pequeños hábitos. Grandes razones para vivir mejor.</h3><p>Cuida tu cuerpo, escucha tus emociones y construye relaciones que te hagan bien.</p></div>
+        <div class="floating float-two">♡ Tu bienestar importa</div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section habits-section" id="habitos">
+    <div class="wrap">
+      <div class="section-head"><div><div class="section-kicker">Bienestar en cada etapa de la vida</div><h2>Tu salud se construye con lo que haces cada día.</h2></div><p>No se trata de cambiarlo todo de un día para otro. Empieza con acciones pequeñas, realistas y constantes que cuiden tu cuerpo, tu mente y tu entorno.</p></div>
+      <div class="habit-grid">
+        <article class="habit-card"><span>🥗</span><h3>Alimenta tu energía</h3><p>Incluye frutas, vegetales, legumbres y alimentos variados. Prefiere el agua y procura que los productos con exceso de azúcar, sal y grasas no sean la base de tu alimentación.</p><small>Una elección equilibrada también es una forma de quererte.</small></article>
+        <article class="habit-card"><span>🚶</span><h3>Pon tu cuerpo en movimiento</h3><p>Camina, baila, monta bicicleta, practica algún deporte o realiza una actividad que disfrutes. Reduce los periodos prolongados sentado y adapta el movimiento a tus capacidades.</p><small>No necesitas competir: la constancia importa.</small></article>
+        <article class="habit-card"><span>😴</span><h3>Haz del descanso una prioridad</h3><p>Mantén horarios de sueño regulares, crea un ambiente tranquilo y limita las pantallas antes de acostarte. Dormir bien favorece la concentración, el ánimo y la recuperación.</p><small>Descansar también es productivo.</small></article>
+        <article class="habit-card"><span>🧠</span><h3>Cuida tu salud emocional</h3><p>Reconoce lo que sientes, expresa tus preocupaciones y reserva tiempo para actividades que te den tranquilidad. Si el malestar persiste, busca orientación profesional.</p><small>Pedir ayuda es una decisión valiente.</small></article>
+        <article class="habit-card"><span>🤝</span><h3>Construye vínculos saludables</h3><p>Rodéate de personas que respeten tus límites. Practica la escucha, la empatía y la comunicación; aléjate de presiones que te pongan en riesgo.</p><small>Las relaciones sanas también protegen la salud.</small></article>
+        <article class="habit-card"><span>🪥</span><h3>No olvides tu salud bucal</h3><p>Cepíllate con pasta dental con flúor al menos dos veces al día, limpia entre los dientes y visita al profesional de odontología para controles preventivos.</p><small>Una boca sana forma parte de tu bienestar integral.</small></article>
+        <article class="habit-card"><span>💧</span><h3>Hidrátate durante el día</h3><p>Ten agua disponible y elige agua con frecuencia en lugar de bebidas azucaradas. Tus necesidades pueden variar según el clima, la actividad y tu salud.</p><small>Escucha las necesidades de tu cuerpo.</small></article>
+        <article class="habit-card"><span>📱</span><h3>Encuentra equilibrio digital</h3><p>Establece pausas, evita compararte con lo que ves en redes y protege tus horas de sueño. Dedica tiempo a convivir y disfrutar actividades fuera de la pantalla.</p><small>La vida también sucede lejos del teléfono.</small></article>
+        <article class="habit-card"><span>🩺</span><h3>Prevenir es cuidarte a tiempo</h3><p>Mantén tus vacunas al día, participa en controles de salud y consulta ante síntomas o dudas. Evita el tabaco, el vapeo y el consumo de sustancias.</p><small>La información confiable ayuda a decidir mejor.</small></article>
+      </div>
+      <div class="habit-note"><strong>Recuerda:</strong> los estilos de vida saludables no son una lista de exigencias ni buscan la perfección. Son prácticas posibles que se adaptan a cada persona, etapa de vida y realidad.</div>
+    </div>
+  </section>
+
+  <section class="section" id="articulos">
+    <div class="wrap">
+      <div class="section-head"><div><div class="section-kicker">Historias jóvenes, decisiones conscientes</div><h2>Seis temas para mirar la salud desde otra perspectiva.</h2></div><p>Seis artículos que abordan situaciones presentes en la vida de adolescentes y jóvenes, desde una mirada de salud pública y prevención.</p></div>
+      <div class="toolbar">
+        <label class="search"><span>⌕</span><input id="search" type="search" placeholder="Buscar un tema o artículo…" aria-label="Buscar artículos"></label>
+        <button class="filter active" data-filter="todos">Todos</button><button class="filter" data-filter="salud mental">Salud mental</button><button class="filter" data-filter="hábitos">Hábitos saludables</button><button class="filter" data-filter="prevención social">Prevención social</button><button class="filter" data-filter="educación">Educación</button>
+      </div>
+      <div class="grid" id="articleGrid">
+        <article class="article" data-category="prevención social" data-search="delincuencia juvenil calles sueños familia oportunidades presión de grupo violencia educación prevención social">
+          <div class="article-top tone-blue"><span class="article-icon">🧭</span><span class="tag">Prevención social</span></div>
+          <div class="article-body"><h3>Entre las calles y los sueños</h3><div class="subtitle">¿Por qué los jóvenes caen en la delincuencia?</div><p>Explora cómo los conflictos familiares, la desigualdad, la desvinculación escolar y la presión de grupo pueden aumentar la vulnerabilidad juvenil, y por qué el acompañamiento y las oportunidades son parte de la prevención.</p><div class="author">Autora: Belén Carrasco</div><div class="card-actions"><a class="read" href="articulos/entre-las-calles-y-los-suenos.pdf" target="_blank" rel="noopener">Leer artículo ↗</a><a class="download" href="articulos/entre-las-calles-y-los-suenos.pdf" download>PDF ↓</a></div></div>
+        </article>
+        <article class="article" data-category="hábitos" data-search="vapeo cigarrillo electrónico nicotina tabaquismo salud moda dependencia jóvenes ambiente">
+          <div class="article-top tone-green"><span class="article-icon">🚭</span><span class="tag">Hábitos saludables</span></div>
+          <div class="article-body"><h3>Tu salud no es una moda</h3><div class="subtitle">Dile no al vapeo</div><p>Una reflexión sobre la curiosidad, la influencia social, la publicidad y la nicotina, además de los riesgos para la salud, el entorno y el ambiente asociados al vapeo.</p><div class="author">Autora: Mileynis Camarena</div><div class="card-actions"><a class="read" href="articulos/tu-salud-no-es-una-moda.pdf" target="_blank" rel="noopener">Leer artículo ↗</a><a class="download" href="articulos/tu-salud-no-es-una-moda.pdf" download>PDF ↓</a></div></div>
+        </article>
+        <article class="article" data-category="hábitos" data-search="antojo hábito comida chatarra alimentación jóvenes bebidas azucaradas frituras nutrición recreo">
+          <div class="article-top tone-peach"><span class="article-icon">🍎</span><span class="tag">Hábitos saludables</span></div>
+          <div class="article-body"><h3>Del antojo, al hábito</h3><div class="subtitle">La influencia de la comida chatarra en la alimentación juvenil</div><p>Analiza cómo la publicidad, el precio, las amistades y las opciones disponibles pueden influir en lo que comemos, y destaca la educación nutricional y las elecciones equilibradas.</p><div class="author">Autora: Yosselin Barba</div><div class="card-actions"><a class="read" href="articulos/del-antojo-al-habito.pdf" target="_blank" rel="noopener">Leer artículo ↗</a><a class="download" href="articulos/del-antojo-al-habito.pdf" download>PDF ↓</a></div></div>
+        </article>
+        <article class="article" data-category="educación" data-search="rompiendo tabúes sexuales educación sexual juventud consentimiento anticonceptivos infecciones transmisión sexual derechos">
+          <div class="article-top tone-lilac"><span class="article-icon">💬</span><span class="tag">Educación</span></div>
+          <div class="article-body"><h3>Rompiendo tabúes sexuales</h3><div class="subtitle">A través de la educación sexual en la juventud</div><p>Invita a hablar sin vergüenza sobre sexualidad, aclarar mitos y buscar información confiable para tomar decisiones conscientes, conocer nuestros derechos y cuidar de nosotros mismos.</p><div class="author">Autor: Michael Hernández</div><div class="card-actions"><a class="read" href="articulos/rompiendo-tabues-sexuales.pdf" target="_blank" rel="noopener">Leer artículo ↗</a><a class="download" href="articulos/rompiendo-tabues-sexuales.pdf" download>PDF ↓</a></div></div>
+        </article>
+        <article class="article" data-category="salud mental" data-search="likes ansiedad redes sociales autoestima comparación social teléfono descanso bienestar emocional">
+          <div class="article-top tone-yellow"><span class="article-icon">📱</span><span class="tag">Salud mental</span></div>
+          <div class="article-body"><h3>Entre Likes y Ansiedad</h3><div class="subtitle">El impacto silencioso de las redes sociales en el bienestar juvenil</div><p>Aborda la búsqueda de aprobación digital, la comparación social, la autoestima, la ansiedad y el descanso, sin olvidar que las redes también pueden aportar conexión y aprendizaje.</p><div class="author">Autor: Moisés Sánchez</div><div class="card-actions"><a class="read" href="articulos/entre-likes-y-ansiedad.pdf" target="_blank" rel="noopener">Leer artículo ↗</a><a class="download" href="articulos/entre-likes-y-ansiedad.pdf" download>PDF ↓</a></div></div>
+        </article>
+        <article class="article" data-category="salud mental" data-search="cuando las heridas no se ven prevención suicidio sufrimiento psicológico depresión ansiedad escucha apoyo emocional">
+          <div class="article-top tone-rose"><span class="article-icon">💛</span><span class="tag">Salud mental</span></div>
+          <div class="article-body"><h3>Cuando las heridas no se ven</h3><div class="subtitle">Sobre la prevención del suicidio</div><p>Una mirada sensible al sufrimiento psicológico, la depresión, la ansiedad y la importancia de escuchar sin juzgar, reconocer la vulnerabilidad y facilitar el acceso a apoyo profesional.</p><div class="author">Autora: Susan Noreth Díaz Ávila</div><div class="card-actions"><a class="read" href="articulos/cuando-las-heridas-no-se-ven.pdf" target="_blank" rel="noopener">Leer artículo ↗</a><a class="download" href="articulos/cuando-las-heridas-no-se-ven.pdf" download>PDF ↓</a></div></div>
+        </article>
+      </div>
+      <div class="empty" id="empty">No encontramos artículos con esa búsqueda. Prueba con otra palabra.</div>
+    </div>
+  </section>
+
+  <section class="prevention" id="prevencion">
+    <div class="wrap">
+      <div class="section-head"><div><div class="section-kicker">Pequeñas acciones que protegen</div><h2>Haz de la prevención parte de tu vida.</h2></div><p>La información es un primer paso. El acompañamiento, los entornos seguros y la búsqueda de ayuda también hacen la diferencia.</p></div>
+      <div class="pillars">
+        <div class="pillar"><span>🧠</span><h3>Escucha y bienestar emocional</h3><p>Habla con alguien de confianza y busca orientación cuando el malestar afecte tu vida diaria.</p></div>
+        <div class="pillar"><span>🥗</span><h3>Hábitos que te hacen bien</h3><p>Procura una alimentación variada, movimiento, descanso y decisiones informadas.</p></div>
+        <div class="pillar"><span>🤝</span><h3>Relaciones saludables</h3><p>Rodéate de personas que respeten tus límites y acompaña sin juzgar a quien lo necesite.</p></div>
+        <div class="pillar"><span>📚</span><h3>Información confiable</h3><p>Pregunta, contrasta lo que ves en redes y acude a profesionales y fuentes confiables.</p></div>
+      </div>
+      <div class="notice"><strong>Un mensaje importante:</strong> Si tú o alguien cercano está atravesando una crisis emocional o corre peligro inmediato, no lo enfrenten a solas. Busquen apoyo de una persona de confianza, un profesional de salud o los servicios de emergencia de su localidad.</div>
+    </div>
+  </section>
+
+  <section class="section" id="proyecto">
+    <div class="wrap about">
+      <div class="quote">Tu historia importa. Tu salud importa. Y nunca tienes que aprender a cuidarte en soledad.</div>
+      <div class="about-copy"><div class="section-kicker">Un proyecto académico con propósito</div><h2>Información que inspira bienestar y prevención.</h2><p><strong>Vivir mejor empieza contigo</strong> es un espacio educativo que reúne artículos y recomendaciones sobre salud física, mental y social. Su propósito es promover decisiones informadas, hábitos saludables y una cultura de prevención entre los jóvenes y la comunidad.</p><p>Este sitio fue elaborado por los <strong>estudiantes de segundo año 2026 del Técnico en Asistencia Odontológica</strong>, de la <strong>Universidad de Panamá, Centro Regional Universitario de Veraguas</strong>, para la asignatura de <strong>Salud Pública</strong>.</p><p><strong>Facilitador:</strong> Dr. Mario Cortez.</p><p>Este sitio tiene fines educativos. La información compartida no sustituye una evaluación, diagnóstico ni tratamiento profesional.</p></div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap footer-inner"><div><div class="footer-brand">Vivir mejor empieza contigo ♡</div><div class="footer-small">Estudiantes de segundo año 2026 · Técnico en Asistencia Odontológica<br>Universidad de Panamá · Centro Regional Universitario de Veraguas<br>Asignatura: Salud Pública · Facilitador: Dr. Mario Cortez</div></div><div class="footer-small">Contenido educativo · Salud pública · Promoción y prevención</div></div></footer>
+<script>
+  const search = document.getElementById('search');
+  const cards = [...document.querySelectorAll('.article')];
+  const filters = [...document.querySelectorAll('.filter')];
+  const empty = document.getElementById('empty');
+  let active = 'todos';
+  function update(){
+    const q = search.value.toLocaleLowerCase('es').trim(); let visible = 0;
+    cards.forEach(card => {
+      const matchesText = (card.innerText + ' ' + card.dataset.search).toLocaleLowerCase('es').includes(q);
+      const matchesCategory = active === 'todos' || card.dataset.category === active;
+      const show = matchesText && matchesCategory;
+      card.style.display = show ? 'flex' : 'none'; if(show) visible++;
+    });
+    empty.style.display = visible ? 'none' : 'block';
+  }
+  search.addEventListener('input', update);
+  filters.forEach(btn => btn.addEventListener('click', () => {active=btn.dataset.filter;filters.forEach(b=>b.classList.toggle('active',b===btn));update();}));
+</script>
+</body>
+</html>
